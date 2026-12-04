@@ -8,4 +8,6 @@ Reads one JSON snapshot of Roblox game records and ranks the under-25,000-visit 
 
 `main.py` is the entrypoint (Python 3.13, standard library only). It reads one snapshot from a `.in` file in `MAKEFUN_INPUT_DIR` and writes a ranked list of at most 10 eligible game ids to the matching `.out` file in `MAKEFUN_OUTPUT_DIR`.
 
-Dev examples: 13/13 pass. Largest case (340 games): 0.06s (cap 2s).
+Method: 13 per-game features (spike-robust daily rate, log-linear growth slope, favorites share, session length, age, visits, fit quality, recent acceleration, 30-day geometric projection), a 50-tree gradient-boosted model (depth 3, lr 0.3) fitted on the 12 public practice snapshots, expected-score pick-count selection, and a platform-drift gate that returns an empty list on no-breakout weeks.
+
+Dev examples: 13/13 pass (total rank-weighted score 12.12/13). Leave-one-snapshot-out estimate: mean 0.661, 11/12 pass the 0.4 bar. Slowest case: 0.075s (cap 2s). Two runs write identical bytes.
